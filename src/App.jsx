@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { Theme } from './components/Theme'
 import { getEmployees, sortEmployeesBySalary } from './utils/fetchData'
 
@@ -12,7 +12,7 @@ export const App = () => {
 	}, [])
 
 	// puedes empezar por esta linea ⬇️⬇️
-	const sortedEmployees = sortEmployeesBySalary(employees, order)
+	const sortedEmployees = useMemo(() => sortEmployeesBySalary([...employees], order), [employees, order])
 
 	return (
 		<Theme theme={isDarkMode}>
